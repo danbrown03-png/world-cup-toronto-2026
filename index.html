@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>World Cup 2026 — Toronto Watch Guide</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f9f8f5;
+    --surface: #ffffff;
+    --surface2: #f3f2ef;
+    --border: rgba(0,0,0,0.1);
+    --border-strong: rgba(0,0,0,0.2);
+    --text: #1a1a18;
+    --text-muted: #6b6b67;
+    --text-hint: #9b9b96;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-xl: 16px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.05);
+    --shadow-hover: 0 4px 12px rgba(0,0,0,0.1);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1a1917;
+      --surface: #242320;
+      --surface2: #2e2d2a;
+      --border: rgba(255,255,255,0.1);
+      --border-strong: rgba(255,255,255,0.2);
+      --text: #f0ede8;
+      --text-muted: #a09d97;
+      --text-hint: #706d67;
+      --shadow: 0 1px 3px rgba(0,0,0,0.3);
+      --shadow-hover: 0 4px 12px rgba(0,0,0,0.4);
+    }
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  /* ── Header ── */
+  .site-header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 2rem 1.5rem 1.5rem;
+    text-align: center;
+  }
+  .site-header .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: #e8f4ea;
+    color: #2a6e35;
+    padding: 4px 10px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+  }
+  @media (prefers-color-scheme: dark) {
+    .site-header .badge { background: #1a3d20; color: #7ecb8a; }
+  }
+  .site-header h1 {
+    font-size: clamp(22px, 4vw, 32px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+  .site-header p {
+    font-size: 15px;
+    color: var(--text-muted);
+    max-width: 520px;
+    margin: 0 auto 1rem;
+  }
+  .header-meta {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+    font-size: 13px;
+    color: var(--text-hint);
+  }
+  .header-meta span { display: flex; align-items: center; gap: 5px; }
+
+  /* ── Controls ── */
+  .controls {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 1.5rem;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .controls input,
+  .controls select {
+    font-size: 14px;
+    padding: 8px 12px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .controls input { flex: 1; min-width: 180px; }
+  .controls input:focus,
+  .controls select:focus { border-color: #3b82f6; }
+  .count-label {
+    font-size: 13px;
+    color: var(--text-hint);
+    margin-left: auto;
+    white-space: nowrap;
+  }
+
+  /* ── Fan Festival Banner ── */
+  .fan-fest {
+    margin: 1.5rem 1.5rem 0;
+    background: linear-gradient(135deg, #0a2f5c 0%, #1a5c3a 100%);
+    border-radius: var(--radius-xl);
+    padding: 1.25rem 1.5rem;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .fan-fest-icon { font-size: 36px; flex-shrink: 0; }
+  .fan-fest h2 { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+  .fan-fest p { font-size: 13px; opacity: 0.85; line-height: 1.5; }
+  .fan-fest-link {
+    margin-left: auto;
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(255,255,255,0.25);
+    white-space: nowrap;
+    transition: background 0.15s;
+  }
+  .fan-fest-link:hover { background: rgba(255,255,255,0.25); }
+
+  /* ── Grid ── */
+  .main { padding: 1.5rem; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 12px;
+  }
+
+  /* ── Card ── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    cursor: pointer;
+    transition: box-shadow 0.15s, border-color 0.15s;
+  }
+  .card:hover { box-shadow: var(--shadow-hover); border-color: var(--border-strong); }
+  .card:focus-visible { outline: 2px solid #3b82f6; outline-offset: 2px; }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 16px;
+  }
+  .card-flag { font-size: 26px; flex-shrink: 0; line-height: 1; }
+  .card-name { font-size: 15px; font-weight: 600; color: var(--text); flex: 1; }
+  .card-conf {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    padding: 3px 8px;
+    border-radius: 20px;
+  }
+  .conf-HOST  { background:#fde8e8; color:#8b1f1f; }
+  .conf-UEFA  { background:#dbeafe; color:#1e40af; }
+  .conf-CONMEBOL { background:#dcfce7; color:#166534; }
+  .conf-CAF   { background:#fef3c7; color:#92400e; }
+  .conf-AFC   { background:#ede9fe; color:#5b21b6; }
+  .conf-CONCACAF { background:#ffe4e6; color:#9f1239; }
+  .conf-OFC   { background:#ccfbf1; color:#115e59; }
+  @media (prefers-color-scheme: dark) {
+    .conf-HOST  { background:#4c1010; color:#fca5a5; }
+    .conf-UEFA  { background:#1e3a6e; color:#93c5fd; }
+    .conf-CONMEBOL { background:#14532d; color:#86efac; }
+    .conf-CAF   { background:#451a03; color:#fcd34d; }
+    .conf-AFC   { background:#2e1065; color:#c4b5fd; }
+    .conf-CONCACAF { background:#4c0519; color:#fda4af; }
+    .conf-OFC   { background:#042f2e; color:#5eead4; }
+  }
+  .card-chevron {
+    font-size: 16px;
+    color: var(--text-hint);
+    flex-shrink: 0;
+    transition: transform 0.2s;
+    line-height: 1;
+  }
+  .card.open .card-chevron { transform: rotate(180deg); }
+
+  /* ── Card body ── */
+  .card-body {
+    display: none;
+    padding: 0 16px 16px;
+    border-top: 1px solid var(--border);
+  }
+  .card.open .card-body { display: block; }
+
+  .section-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-hint);
+    margin: 14px 0 4px;
+  }
+  .venue-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+  .venue-note {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+  .tip-box {
+    margin-top: 12px;
+    background: var(--surface2);
+    border-left: 3px solid #f59e0b;
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    padding: 10px 12px;
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+  .tip-box strong {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #d97706;
+    margin-bottom: 3px;
+  }
+
+  /* ── No results ── */
+  .no-results {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 3rem;
+    color: var(--text-hint);
+    font-size: 15px;
+  }
+
+  /* ── Footer ── */
+  footer {
+    text-align: center;
+    padding: 2rem 1.5rem;
+    font-size: 13px;
+    color: var(--text-hint);
+    border-top: 1px solid var(--border);
+    margin-top: 2rem;
+  }
+  footer a { color: var(--text-muted); }
+
+  @media (max-width: 520px) {
+    .controls { padding: 10px 1rem; }
+    .main { padding: 1rem; }
+    .fan-fest { margin: 1rem 1rem 0; }
+    .fan-fest-link { width: 100%; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="badge">⚽ FIFA World Cup 2026™</div>
+  <h1>Toronto Watch Guide</h1>
+  <p>The best bar, restaurant, or community event to watch each of the 48 nations — sorted by diaspora neighbourhood &amp; confirmed watch parties.</p>
+  <div class="header-meta">
+    <span>🗓 Jun 11 – Jul 19, 2026</span>
+    <span>🏟 6 matches at BMO Field</span>
+    <span>🌍 48 nations</span>
+    <span>🍺 48 watch spots</span>
+  </div>
+</header>
+
+<div class="fan-fest">
+  <div class="fan-fest-icon">🎪</div>
+  <div>
+    <h2>FIFA Fan Festival — Fort York &amp; The Bentway</h2>
+    <p>All 104 matches on supersized screens. Free admission, live music, food vendors. Up to 20,000 fans/day. 250 Fort York Blvd.</p>
+  </div>
+  <a href="https://www.destinationtoronto.com/leisure-blog/post/watch-the-world-cup/" target="_blank" rel="noopener" class="fan-fest-link">Plan your visit →</a>
+</div>
+
+<div class="controls">
+  <input type="search" id="search" placeholder="🔍  Search country…" oninput="render()" aria-label="Search countries">
+  <select id="confFilter" onchange="render()" aria-label="Filter by confederation">
+    <option value="">All confederations</option>
+    <option value="HOST">🏠 Host nations</option>
+    <option value="UEFA">🇪🇺 UEFA — Europe</option>
+    <option value="CONMEBOL">🌎 CONMEBOL — S. America</option>
+    <option value="CAF">🌍 CAF — Africa</option>
+    <option value="AFC">🌏 AFC — Asia</option>
+    <option value="CONCACAF">🌎 CONCACAF — N./C. America</option>
+    <option value="OFC">🌊 OFC — Oceania</option>
+  </select>
+  <span class="count-label" id="count" aria-live="polite"></span>
+</div>
+
+<main class="main">
+  <div class="grid" id="grid" role="list"></div>
+</main>
+
+<footer>
+  <p>Sources: <a href="https://worldcupintoronto.com/where-to-watch-the-world-cup-in-toronto/" target="_blank" rel="noopener">worldcupintoronto.com</a> · <a href="https://www.destinationtoronto.com/leisure-blog/post/watch-the-world-cup/" target="_blank" rel="noopener">destinationtoronto.com</a> · <a href="https://www.todocanada.ca/fifa-world-cup-celebrations-watch-parties-and-community-events-in-toronto/" target="_blank" rel="noopener">todocanada.ca</a></p>
+  <p style="margin-top:6px">Watch parties subject to change — confirm closer to match day. Last updated June 2026.</p>
+</footer>
+
+<script>
+const TEAMS = [
+  {
+    flag:"🇨🇦", name:"Canada", conf:"HOST",
+    venue:"FIFA Fan Festival (Fort York / The Bentway) + city-wide",
+    note:"The whole city is watching. The Fan Festival at Fort York hosts up to 20,000 fans per day on massive screens — free admission. Also: Harbourfront Centre, Distillery District, STACKT Market, Midtown Kickoff, and dozens of neighbourhood screenings across the GTA.",
+    tip:"Canada's opener vs Bosnia on June 12 is AT BMO Field — the energy will be city-wide. Arrive at the Fan Festival very early."
+  },
+  {
+    flag:"🇲🇽", name:"Mexico", conf:"HOST",
+    venue:"La Chuperia, 635 College St / St. Clair Ave W corridor",
+    note:"Huge Mexican community in Toronto. La Chuperia (635 College St near Grace St) is actively promoting Mexico &amp; Ecuador watch parties with a Latin party atmosphere and karaoke. St. Clair Ave W near Dufferin is also a great strip — just follow the flags.",
+    tip:"La Chuperia has karaoke and a genuinely festive vibe — arrive very early for Mexico's opener."
+  },
+  {
+    flag:"🇺🇸", name:"United States", conf:"HOST",
+    venue:"Freehouse Collective / Elephant & Castle, 212 King St W",
+    note:"No single diaspora hub for American fans. Freehouse Collective (Financial District / King West, multiple locations) and Elephant &amp; Castle (212 King St W) are solid downtown sports-bar choices with multiple big screens. Any downtown sports bar will have it on.",
+    tip:"The US fanbase in Toronto is spread across the city — downtown sports bars all show it."
+  },
+  {
+    flag:"🇧🇷", name:"Brazil", conf:"CONMEBOL",
+    venue:"St. Clair Ave W (near Dufferin) or Dundas St W (near Ossington)",
+    note:"One of the largest South American communities in Toronto. Head along St. Clair Ave W near Dufferin or Dundas St W near Ossington and follow the green-and-yellow flags — local Brazilian restaurants and bars will be packed. The Rhino Bar on Queen W also draws Brazil fans.",
+    tip:"The Brazilian community pours into the streets after big wins. Great atmosphere anywhere on these strips."
+  },
+  {
+    flag:"🇦🇷", name:"Argentina", conf:"CONMEBOL",
+    venue:"St. Clair Ave W — follow the flags",
+    note:"The 2022 champions have passionate support concentrated along St. Clair Ave W. No single confirmed venue — walk the strip and look for Albiceleste flags outside bars. The community is well-established and watch parties reliably appear for every match.",
+    tip:"Argentina's 2022 championship celebrations stretched all the way down St. Clair W. Expect the same electric energy."
+  },
+  {
+    flag:"🇨🇴", name:"Colombia", conf:"CONMEBOL",
+    venue:"Esto es Colombia Restaurant & Bar, 2848 Dufferin St",
+    note:"Colombian fans are famously fun to watch matches with. Esto es Colombia at 2848 Dufferin St (North York) is the confirmed go-to spot in the GTA — great Colombian food, big screens, and a crowd that knows how to celebrate.",
+    tip:"Get there early — Colombian match days at this restaurant are a full community street party."
+  },
+  {
+    flag:"🇪🇨", name:"Ecuador", conf:"CONMEBOL",
+    venue:"El-Tipico Ecuatoriano, 2312 Keele St / La Chuperia, 635 College St",
+    note:"El-Tipico Ecuatoriano on Keele St has been THE Ecuador watch spot in Toronto since 2006 — friendly staff and guaranteed atmosphere. La Chuperia (635 College St) is also running Ecuador &amp; Mexico watch parties. Artscape Wychwood Barns hosts a La Fútbol Party on June 20 (5–10 PM) for the Ecuador match.",
+    tip:"El-Tipico Ecuatoriano is a community institution. La Chuperia has more of a party-bar energy — both are excellent."
+  },
+  {
+    flag:"🇺🇾", name:"Uruguay", conf:"CONMEBOL",
+    venue:"Latin corridor — Dundas St W / Ossington area",
+    note:"Club Uruguay, the long-time community hub, has sadly closed. No confirmed replacement yet — check back closer to the tournament or head to the broader South American bar scene on Dundas St W near Ossington.",
+    tip:"Saudi Arabia vs Uruguay (Group H) will be widely watched. Keep an eye on community social media for a new venue."
+  },
+  {
+    flag:"🇵🇾", name:"Paraguay", conf:"CONMEBOL",
+    venue:"Dundas St W area (Latin corridor)",
+    note:"No confirmed dedicated venue. Dundas St W / Ossington has several South American restaurants and bars that will likely show Paraguay matches. Paraguay vs USA in the group stage will be on at most downtown sports bars.",
+    tip:"Paraguay's opener vs the USA is a wide-interest match — any downtown sports bar will have it on."
+  },
+  {
+    flag:"🏴󠁧󠁢󠁥󠁮󠁧󠁿", name:"England", conf:"UEFA",
+    venue:"Scotland Yard Pub, 56 The Esplanade",
+    note:"Scotland Yard Pub on The Esplanade is a beloved British institution and one of Toronto's highest-rated pubs (4.7 ⭐, 5,000+ reviews). Elephant &amp; Castle (212 King St W) is another excellent British option. Both will be standing-room-only for England matches.",
+    tip:"Scotland Yard is walking distance from the waterfront and Union Station. Book a table or arrive very early."
+  },
+  {
+    flag:"🏴󠁧󠁢󠁳󠁣󠁴󠁿", name:"Scotland", conf:"UEFA",
+    venue:"Scotland Yard Pub, 56 The Esplanade",
+    note:"Scotland Yard is naturally the home for Scottish fans too — and given the venue's name, arguably even more appropriate. Scotland's in Group C with Brazil, Morocco &amp; Haiti. Their opener vs Haiti is June 13.",
+    tip:"Scottish and English fans often share pubs with amicable (if lively) rivalry — great atmosphere either way."
+  },
+  {
+    flag:"🇫🇷", name:"France", conf:"UEFA",
+    venue:"Ricarda's Restaurant, 134 Peter St (Entertainment District)",
+    note:"Ricarda's on Peter Street hosted French fans to great effect in 2018 and is doing it again for all three of France's group-stage matches in 2026. Confirmed watch parties, civilized crowd, great atmosphere in a beautiful space.",
+    tip:"Ricarda's is a refined, upscale venue — French fans there tend toward the elegantly passionate end of the spectrum."
+  },
+  {
+    flag:"🇩🇪", name:"Germany", conf:"UEFA",
+    venue:"Rhino Bar & Grill, 1249 Queen St W",
+    note:"Since the closure of The Musket in Etobicoke, German fans have found a new home. Rhino Bar on Queen St W (near Parkdale) is being noted as the spot for German game days. Germany also plays at BMO Field on June 20 vs Ivory Coast — massive local energy that day.",
+    tip:"Germany's BMO Field game on June 20 means huge watch-party energy across the Exhibition Place area too."
+  },
+  {
+    flag:"🇵🇹", name:"Portugal", conf:"UEFA",
+    venue:"Little Portugal — Dundas St W between Lansdowne & Dufferin",
+    note:"Little Portugal neighbourhood on Dundas St W is the obvious choice — numerous Portuguese cafés, restaurants and bars will be showing every match. Walk the strip and follow the flags for the most authentic atmosphere in the city.",
+    tip:"The Little Portugal neighbourhood is a genuine cultural hub. This is the real deal for atmosphere."
+  },
+  {
+    flag:"🇪🇸", name:"Spain", conf:"UEFA",
+    venue:"Café Diplomatico, 594 College St (Little Italy)",
+    note:"Café Diplomatico on College Street is one of Toronto's most celebrated soccer-watching spots — massive patio, big screens, and a crowd that attracts Latin European fans. It was packed for both Spain and Portugal matches in past tournaments and is the go-to for European football.",
+    tip:"The patio at Café Diplomatico is peak summer soccer culture. Arrive at least 45 minutes early for big Spain games."
+  },
+  {
+    flag:"🇳🇱", name:"Netherlands", conf:"UEFA",
+    venue:"SCHOOL Restaurant (Holland House), 70 Fraser Ave (Liberty Village)",
+    note:"SCHOOL Restaurant in Liberty Village has officially rebranded as 'Holland House' for the tournament and is confirmed hosting Netherlands and Curaçao fans on June 14, 20 and 25. A well-organized, dedicated watch party.",
+    tip:"One of the rare fully-confirmed Dutch watch parties in Toronto — this is your best bet for orange-clad company."
+  },
+  {
+    flag:"🇧🇪", name:"Belgium", conf:"UEFA",
+    venue:"Crafty Coyote, 511 Bloor St W (The Annex)",
+    note:"Officially confirmed by the Toronto Belgian Social Club: Crafty Coyote at 511 Bloor St W is the best spot to watch the Red Devils. A proper organized Belgian community watch party.",
+    tip:"A community-organized Belgian watch party — expect a friendly, passionate crowd of expats."
+  },
+  {
+    flag:"🇭🇷", name:"Croatia", conf:"UEFA",
+    venue:"Father Kamber Croatia Park, 4525 Mississauga Rd (Mississauga)",
+    note:"For those without tickets to Croatia vs Panama at BMO Field (June 23), there's only one place to be: Father Kamber Croatia Park in Mississauga. This Croatian parish park runs legendary watch parties — lamb on the spit, traditional food, and some of the best fans in the GTA.",
+    tip:"One of the most authentic diaspora watch experiences in the entire GTA. A full community event, not just a bar."
+  },
+  {
+    flag:"🇨🇭", name:"Switzerland", conf:"UEFA",
+    venue:"Freehouse Collective — Financial District / King West",
+    note:"Swiss fans in Toronto have organized community watch parties — confirm details closer to the tournament. Freehouse Collective (multiple locations) is showing all 104 matches and is a reliable fallback. Switzerland is in Group B with Canada, so every bar in the city will have it on.",
+    tip:"Switzerland vs Canada is a group-stage match — every bar in Toronto will have this one on a big screen."
+  },
+  {
+    flag:"🇧🇦", name:"Bosnia-Herzegovina", conf:"UEFA",
+    venue:"Mrakovic Fine Foods block party, Etobicoke",
+    note:"Etobicoke is the heart of Toronto's Bosnian community. For June 12 (Bosnia vs Canada at BMO Field), Mrakovic Fine Foods is hosting a massive block party — 26-ft screen, lamb on the spit, burek, cevapi, face painting. A genuine community celebration.",
+    tip:"This may be the single most authentic diaspora watch-party experience anywhere in the city for the opening weekend."
+  },
+  {
+    flag:"🇸🇪", name:"Sweden", conf:"UEFA",
+    venue:"Amsterdam Brewhouse, 245 Queens Quay W (Waterfront)",
+    note:"The Swedish Canadian Chamber of Commerce has officially planned a watch party at Amsterdam Brewhouse (245 Queens Quay W) for the June 20 match vs the Netherlands — a beautiful lakefront venue with excellent craft beer.",
+    tip:"A well-organized Swedish chamber event on the waterfront — a fantastic setting for a summer World Cup match."
+  },
+  {
+    flag:"🇳🇴", name:"Norway", conf:"UEFA",
+    venue:"Hemingway's Restaurant, 142 Cumberland St (Yorkville)",
+    note:"No confirmed Norway-specific watch party. Hemingway's in Yorkville is a great all-purpose British/Commonwealth bar with multiple screens, solid food, and a famous rooftop patio. Norway's in Group I with France, Iraq and Senegal.",
+    tip:"Norway returns to the World Cup for the first time since 1998 — any good sports bar will show these matches."
+  },
+  {
+    flag:"🇦🇹", name:"Austria", conf:"UEFA",
+    venue:"Downtown sports bars — Freehouse Collective",
+    note:"Austria's first World Cup since 1998. No established Toronto watch party tradition yet. Freehouse Collective or any downtown sports bar showing all 104 matches is the best bet. Austria is in Group J with Argentina, Algeria and Jordan.",
+    tip:"Argentina vs Austria is a widely-watched match — the FIFA Fan Festival and any downtown bar will have it on."
+  },
+  {
+    flag:"🇹🇷", name:"Türkiye", conf:"UEFA",
+    venue:"Teddy Beer, 928 Bloor St W",
+    note:"Turkey's first World Cup since 2002. Worldcupintoronto.com is checking out Teddy Beer on Bloor St for Turkey's opener. Note: all of Turkey's group games have late Toronto kickoffs — midnight, 11 PM, and 10 PM respectively.",
+    tip:"All Turkey games are very late Toronto-time — Teddy Beer is a solid late-night spot for the night-owl fans."
+  },
+  {
+    flag:"🇨🇿", name:"Czechia", conf:"UEFA",
+    venue:"Downtown sports bars / Central European community venues",
+    note:"No confirmed dedicated Czech venue in Toronto. Czechia opens the entire tournament against South Korea on June 11. Head to a general sports bar or the Czech/Slovak community in the broader city. The FIFA Fan Festival will have this opener on the big screen.",
+    tip:"Czechia opens the World Cup on June 11 — the FIFA Fan Festival is the go-to for this first match."
+  },
+  {
+    flag:"🇯🇵", name:"Japan", conf:"AFC",
+    venue:"Japanese Canadian Cultural Centre, 6 Sakura Way (North York)",
+    note:"The JCCC has organized official viewing events for all three of Japan's group-stage matches. Includes outdoor games, crafts, a beer garden, and film viewings. Free admission but RSVPs strongly recommended. One of the best-organized diaspora events in the city.",
+    tip:"This is a genuine cultural experience, not just a bar. RSVP at jccc.on.ca — events fill up fast."
+  },
+  {
+    flag:"🇰🇷", name:"South Korea", conf:"AFC",
+    venue:"Korean community — Bloor Koreatown &amp; Yonge/Finch (North York)",
+    note:"Toronto has a very large Korean-Canadian population. No single confirmed venue yet, but Koreatown on Bloor W and the Yonge/Finch corridor in North York will have packed venues. South Korea vs Czechia opens the tournament on June 11.",
+    tip:"The Korean community in Toronto is massive — look for watch parties at Korean restaurants and BBQ spots in Koreatown."
+  },
+  {
+    flag:"🇮🇷", name:"Iran", conf:"AFC",
+    venue:"Yonge corridor — North York (watch community social media)",
+    note:"Toronto has one of the largest Iranian diaspora populations outside Iran. Watch parties are always standing-room-only, boisterous affairs. Typically along the Yonge corridor in North York — specific venues are announced on community social media closer to the tournament.",
+    tip:"Iranian watch parties in Toronto are legendary for atmosphere. Check local Persian social media for the confirmed venue."
+  },
+  {
+    flag:"🇦🇺", name:"Australia", conf:"AFC",
+    venue:"Hemingway's Restaurant, 142 Cumberland St (Yorkville)",
+    note:"Hemingway's in Yorkville is the natural home for Australian fans — a New Zealand-founded bar with Australian beer, NZ lamb on the menu, and multiple screens. Highly recommended for any match, regardless of who you're supporting.",
+    tip:"Hemingway's rooftop patio in summer is one of the best places in Toronto to watch any World Cup match."
+  },
+  {
+    flag:"🇶🇦", name:"Qatar", conf:"AFC",
+    venue:"Downtown sports bars / FIFA Fan Festival",
+    note:"Qatar is in Group B with Canada — their matches will be on every screen in the city. No confirmed dedicated venue. The FIFA Fan Festival and any downtown sports bar are great options.",
+    tip:"Qatar vs Canada will be one of the most-watched Group B matches — the Fan Festival will be packed."
+  },
+  {
+    flag:"🇸🇦", name:"Saudi Arabia", conf:"AFC",
+    venue:"North York Arab community venues / general sports bars",
+    note:"No confirmed dedicated Saudi watch party in Toronto. North York has a sizable Arab community — local restaurants in the area often show Arab national team matches. Saudi Arabia is in Group H with Spain, Cape Verde and Uruguay.",
+    tip:"Saudi Arabia vs Spain (Group H) will be on at most sports bars — a widely watched match."
+  },
+  {
+    flag:"🇮🇶", name:"Iraq", conf:"AFC",
+    venue:"North York / Etobicoke Arab community venues",
+    note:"Iraq makes a notable tournament appearance in Group I with France, Senegal and Norway. Toronto has a significant Iraqi community. No confirmed venue — check Arabic community social media for organized screenings.",
+    tip:"Iraq vs France will be on every screen in the city — a widely followed group-stage match."
+  },
+  {
+    flag:"🇺🇿", name:"Uzbekistan", conf:"AFC",
+    venue:"General sports bars / FIFA Fan Festival",
+    note:"Uzbekistan is making their World Cup debut! No established Toronto watch party tradition yet. The FIFA Fan Festival or any sports bar showing all games is your best option. Uzbekistan is in Group K with Portugal, Colombia and DR Congo.",
+    tip:"A debut World Cup — celebrate a historic moment at the Fan Festival for the full community vibe."
+  },
+  {
+    flag:"🇯🇴", name:"Jordan", conf:"AFC",
+    venue:"Arab community venues — North York / Scarborough",
+    note:"Another World Cup debutant. Toronto's Arab community across North York and Scarborough may organize screenings. Jordan is in Group J with Argentina, Austria and Algeria — all widely watched matches. No confirmed venue yet.",
+    tip:"Jordan's debut is a historic moment. Any bar showing the Argentina group matches will have this one on."
+  },
+  {
+    flag:"🇲🇦", name:"Morocco", conf:"CAF",
+    venue:"Moroccan Association of Toronto (watch amdt.ca for events)",
+    note:"In 2022 the Moroccan Association of Toronto (amdt.ca) ran legendary watch parties — super-welcoming, with a half-time spread, and widely considered the best fan experience in the city. They haven't confirmed 2026 events yet but are highly likely to host again.",
+    tip:"If the Moroccan Association hosts again, it is an absolute must-attend. Friendly, passionate, and beautifully organized."
+  },
+  {
+    flag:"🇬🇭", name:"Ghana", conf:"CAF",
+    venue:"Sankofa Square / Africa Village, Downsview Park (June 17 & 23)",
+    note:"Ghana FunFest Canada is organizing celebrations around the June 17 and 23 matches (Ghana plays at BMO Field on June 17 vs Panama!). The Africa Village at Downsview Park on June 17 (4 PM onwards, free event, 160 Downsview Park Blvd, North York) is confirmed.",
+    tip:"Ghana plays at BMO Field on June 17 — even without tickets, the surrounding area will be buzzing."
+  },
+  {
+    flag:"🇸🇳", name:"Senegal", conf:"CAF",
+    venue:"Africa Village, Downsview Park (June 16, from 12 PM)",
+    note:"Join the Africa Village at Downsview Park on June 16 from 12 PM for the 3 PM kickoff (160 Downsview Park Blvd, North York). Free community event. France vs Senegal will also draw large crowds at Ricarda's and across downtown.",
+    tip:"The Africa Village at Downsview Park is an inclusive, community-driven event perfect for West African football culture."
+  },
+  {
+    flag:"🇨🇮", name:"Ivory Coast", conf:"CAF",
+    venue:"Africa Village, Downsview Park (June 20) + BMO Field area",
+    note:"Join the Africa Village at Downsview Park on June 20 from 1 PM for the 4 PM kickoff (160 Downsview Park Blvd). Ivory Coast also plays Germany at BMO Field on June 20 — a double celebration day for the community.",
+    tip:"Rare dual opportunity: watch the community event AND the BMO Field match in the same day."
+  },
+  {
+    flag:"🇿🇦", name:"South Africa", conf:"CAF",
+    venue:"General sports bars / African community venues (Scarborough / Etobicoke)",
+    note:"South Africa kicks off the ENTIRE World Cup vs Mexico on June 11 at Estadio Azteca. No confirmed dedicated venue in Toronto yet — African community venues in Scarborough and Etobicoke are likely to host. Every bar in the city will have the opening match on.",
+    tip:"The tournament opener will be on every screen everywhere. Head to a South African or African community restaurant for authentic atmosphere."
+  },
+  {
+    flag:"🇹🇳", name:"Tunisia", conf:"CAF",
+    venue:"North African community venues — North York / Mississauga",
+    note:"No confirmed dedicated venue for Tunisian fans. North African community venues in North York and Mississauga are likely to show matches. Tunisia is in Group F with Netherlands, Japan and Sweden — all widely broadcast matches.",
+    tip:"Tunisia has historically had a passionate Toronto fanbase. Look for North African restaurant watch parties near Steeles Ave."
+  },
+  {
+    flag:"🇩🇿", name:"Algeria", conf:"CAF",
+    venue:"North African community venues — North York",
+    note:"Algeria qualifies for the first time since 2014. Toronto has a sizable North African community. No confirmed venue — check with local Algerian community organizations for watch party announcements. Algeria is in Group J with Argentina.",
+    tip:"Algeria vs Argentina (Group J) is a blockbuster — every bar in Toronto will have it on."
+  },
+  {
+    flag:"🇪🇬", name:"Egypt", conf:"CAF",
+    venue:"Masrawy Egyptian Kitchen, 2275 Britannia Rd W (Mississauga)",
+    note:"Masrawy Egyptian Kitchen in Mississauga (2275 Britannia Road W) will have all Egypt matches playing on their screens. A confirmed community-based spot with Egyptian food and passionate fans.",
+    tip:"Worth the trip to Mississauga for the authentic atmosphere. Egypt is in Group G with Belgium, Iran and New Zealand."
+  },
+  {
+    flag:"🇨🇩", name:"DR Congo", conf:"CAF",
+    venue:"Scarborough / North York African community venues",
+    note:"DR Congo makes their first World Cup appearance since 1974. Toronto's Congolese community is largely in Scarborough and North York. No confirmed venue — watch for community announcements on social media.",
+    tip:"DR Congo vs Portugal in Group K is a high-profile match. Great excuse to explore Scarborough's African restaurant scene."
+  },
+  {
+    flag:"🇨🇻", name:"Cape Verde", conf:"CAF",
+    venue:"Little Portugal area — Dundas St W",
+    note:"Cape Verde makes their World Cup debut, and Toronto's Cape Verdean community is closely tied to the Portuguese-speaking world. Portuguese cafés and restaurants in Little Portugal are likely to show Cape Verde matches alongside Portugal games.",
+    tip:"Cape Verde's debut is one of the great stories of this tournament. Follow it in Little Portugal for extra cultural resonance."
+  },
+  {
+    flag:"🇳🇿", name:"New Zealand", conf:"OFC",
+    venue:"Hemingway's Restaurant, 142 Cumberland St (Yorkville)",
+    note:"Hemingway's is THE Kiwi bar in Toronto — a Yorkville institution founded by New Zealanders with NZ lamb on the menu and the flags on the walls. Also welcoming to Australian fans. New Zealand's first World Cup since 2010.",
+    tip:"New Zealand's return after 16 years away is worth celebrating. Hemingway's will be electric for these matches."
+  },
+  {
+    flag:"🇵🇦", name:"Panama", conf:"CONCACAF",
+    venue:"Latin American bars — Dundas St W / BMO Field area (June 23)",
+    note:"Panama plays Croatia at BMO Field on June 23 — a match the local Croatian community will be watching intensely. General Latin American bars on Dundas St W are your best bet for Panamanian fans. The BMO Field area will be buzzing on June 23.",
+    tip:"Panama's BMO Field match on June 23 vs Croatia is one of the tournament's most local derbies — great energy in the city."
+  },
+  {
+    flag:"🇭🇹", name:"Haiti", conf:"CONCACAF",
+    venue:"District Lounge, 1211 Kingston Rd (Pickering)",
+    note:"The Haitian community of Toronto has organized a confirmed watch party for the June 19 game vs Brazil at District Lounge, 1211 Kingston Rd, Pickering. Doors open 5:30 PM, game at 8:30 PM, $10 at the door.",
+    tip:"A confirmed, community-organized event — worth the trip to Pickering for the Haiti vs Brazil atmosphere."
+  },
+  {
+    flag:"🇨🇼", name:"Curaçao", conf:"CONCACAF",
+    venue:"SCHOOL Restaurant (Holland House), 70 Fraser Ave (Liberty Village)",
+    note:"SCHOOL Restaurant has officially renamed itself 'Holland House' and is co-hosting Netherlands and Curaçao fans for all three group-stage matches (June 14, 20 and 25 — all confirmed). A perfect venue for this Dutch-Caribbean island nation.",
+    tip:"Curaçao, with ~156,000 people, is the smallest nation ever to qualify for a men's World Cup. A historic watch party."
+  }
+];
+
+const confNames = {
+  HOST:"Host", UEFA:"UEFA", CONMEBOL:"CONMEBOL",
+  CAF:"CAF", AFC:"AFC", CONCACAF:"CONCACAF", OFC:"OFC"
+};
+
+let expanded = new Set();
+
+function render() {
+  const q = document.getElementById('search').value.toLowerCase();
+  const cf = document.getElementById('confFilter').value;
+  const filtered = TEAMS.filter(t => {
+    return (!q || t.name.toLowerCase().includes(q)) && (!cf || t.conf === cf);
+  });
+  document.getElementById('count').textContent = filtered.length + ' / ' + TEAMS.length + ' teams';
+  const grid = document.getElementById('grid');
+  if (!filtered.length) {
+    grid.innerHTML = '<p class="no-results">No teams match your search.</p>';
+    return;
+  }
+  grid.innerHTML = filtered.map(t => {
+    const isOpen = expanded.has(t.name);
+    return `
+      <article class="card${isOpen ? ' open' : ''}" role="listitem" tabindex="0"
+        onclick="toggle('${t.name.replace(/'/g,'\\\'')}')"
+        onkeydown="if(event.key==='Enter'||event.key===' '){toggle('${t.name.replace(/'/g,'\\\'')}')}">
+        <div class="card-header">
+          <span class="card-flag" role="img" aria-label="${t.name} flag">${t.flag}</span>
+          <span class="card-name">${t.name}</span>
+          <span class="card-conf conf-${t.conf}">${confNames[t.conf]}</span>
+          <span class="card-chevron" aria-hidden="true">▾</span>
+        </div>
+        <div class="card-body" ${isOpen ? '' : 'hidden'}>
+          <p class="section-label">Best venue</p>
+          <p class="venue-name">${t.venue}</p>
+          <p class="venue-note">${t.note}</p>
+          <div class="tip-box">
+            <strong>💡 Tip</strong>
+            ${t.tip}
+          </div>
+        </div>
+      </article>`;
+  }).join('');
+}
+
+function toggle(name) {
+  if (expanded.has(name)) expanded.delete(name);
+  else expanded.add(name);
+  render();
+}
+
+render();
+</script>
+</body>
+</html>
